@@ -21,76 +21,38 @@ body {
 
 header {
     text-align: center;
-    padding: 55px 15px;
+    padding: 60px 15px;
     background: linear-gradient(135deg, #211044, #100d20, #39152e);
     border-bottom: 2px solid #a34cff;
 }
 
 header h1 {
-    font-size: clamp(27px, 6vw, 46px);
     color: #d9a4ff;
+    font-size: clamp(27px, 6vw, 46px);
     text-shadow: 0 0 18px #9b35ff;
 }
 
 header p {
-    margin-top: 12px;
     color: #c5b5d5;
+    margin-top: 12px;
 }
 
 .container {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: auto;
-    padding: 25px 16px;
+    padding: 30px 16px;
 }
 
-h2 {
+.section-title {
     color: #d9a4ff;
-    margin: 20px 0;
-}
-
-.add-box {
-    background: #151421;
-    border: 1px solid #49305e;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 35px;
-}
-
-input, textarea {
-    width: 100%;
-    background: #090910;
-    color: white;
-    border: 1px solid #49365e;
-    border-radius: 7px;
-    padding: 13px;
-    margin-bottom: 12px;
-    font-size: 15px;
-}
-
-textarea {
-    resize: vertical;
-    min-height: 70px;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-    border-radius: 7px;
-    padding: 12px;
-    font-weight: bold;
-}
-
-.add-button {
-    width: 100%;
-    background: #a34cff;
-    color: white;
-    font-size: 16px;
+    font-size: 24px;
+    margin-bottom: 22px;
 }
 
 .games {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
+    gap: 20px;
 }
 
 .game-card {
@@ -98,69 +60,56 @@ button {
     border: 1px solid #49305e;
     border-radius: 12px;
     padding: 20px;
+    transition: 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: #bd72ff;
+    box-shadow: 0 0 18px #8534c455;
 }
 
 .game-card h3 {
     color: #d9a4ff;
     font-size: 22px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     overflow-wrap: anywhere;
 }
 
 .game-card p {
     color: #b8b2c4;
     line-height: 1.5;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     overflow-wrap: anywhere;
 }
 
 .download {
     display: block;
-    text-align: center;
     background: #8d35df;
     color: white;
     text-decoration: none;
-    padding: 12px;
+    text-align: center;
+    padding: 13px;
     border-radius: 7px;
     font-weight: bold;
+    transition: 0.2s;
 }
 
-.delete {
-    background: #49202b;
-    color: #ffaaaa;
-    width: 100%;
-    margin-top: 10px;
+.download:hover {
+    background: #ad5aff;
 }
 
-.comments {
-    margin-top: 22px;
-    padding-top: 15px;
-    border-top: 1px solid #49305e;
-}
-
-.comments h4 {
-    color: #d9a4ff;
-    margin-bottom: 10px;
-}
-
-.comment-placeholder {
-    color: #91899e;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.empty {
+.no-games {
     color: #777080;
     text-align: center;
-    padding: 40px 10px;
+    padding: 40px;
     border: 1px dashed #49305e;
     border-radius: 12px;
-    grid-column: 1 / -1;
 }
 
 footer {
     text-align: center;
-    padding: 35px 10px;
+    padding: 40px 10px;
     color: #756b83;
     font-size: 13px;
 }
@@ -176,23 +125,7 @@ footer {
 
 <div class="container">
 
-    <h2>ADD A GAME</h2>
-
-    <div class="add-box">
-        <input id="gameName" placeholder="Game name">
-
-        <textarea id="gameDescription"
-        placeholder="Game description"></textarea>
-
-        <input id="gameLink" type="url"
-        placeholder="MediaFire download link">
-
-        <button class="add-button" onclick="addGame()">
-            + ADD GAME
-        </button>
-    </div>
-
-    <h2>AVAILABLE GAMES</h2>
+    <h2 class="section-title">AVAILABLE GAMES</h2>
 
     <div class="games" id="gamesList"></div>
 
@@ -205,138 +138,60 @@ footer {
 
 <script>
 
-let games = [];
+// ================================================
+// ADD YOUR GAMES HERE
+// Copy an entry to add another game.
+// ================================================
 
-try {
-    games = JSON.parse(
-        localStorage.getItem("andaGames")
-    ) || [];
-} catch {
-    games = [];
-}
+const games = [
 
-function saveGames() {
-    localStorage.setItem(
-        "andaGames",
-        JSON.stringify(games)
-    );
-}
+    {
+        name: "ALTER DUNE",
+        description: "An RPG inspired by UNDERTALE",
+        link: "https://www.mediafire.com/file/wuk4ry1k8bqiaqj/ALTERDUNE-VER-1.1.apk/file"
+    },
 
-function addGame() {
-
-    const name = document.getElementById("gameName").value.trim();
-    const description = document.getElementById("gameDescription").value.trim();
-    const link = document.getElementById("gameLink").value.trim();
-
-    if (!name || !link) {
-        alert("Enter a game name and download link!");
-        return;
+    {
+        name: "MY SECOND GAME",
+        description: "Replace this with your game description.",
+        link: "https://www.mediafire.com/file/YOUR-LINK"
     }
 
-    try {
-        const url = new URL(link);
+];
 
-        if (
-            url.protocol !== "https:" ||
-            !(
-                url.hostname === "mediafire.com" ||
-                url.hostname.endsWith(".mediafire.com")
-            )
-        ) {
-            alert("Please enter a valid MediaFire link!");
-            return;
-        }
-    } catch {
-        alert("Invalid download link!");
-        return;
-    }
+// ================================================
+// DO NOT EDIT BELOW THIS LINE
+// ================================================
 
-    games.push({
-        id: Date.now() + Math.random(),
-        name: name,
-        description: description || "No description available.",
-        link: link
-    });
+const gameList = document.getElementById("gamesList");
 
-    saveGames();
-    displayGames();
-
-    document.getElementById("gameName").value = "";
-    document.getElementById("gameDescription").value = "";
-    document.getElementById("gameLink").value = "";
+if (games.length === 0) {
+    gameList.innerHTML =
+        '<div class="no-games">No games available yet.</div>';
 }
 
-function deleteGame(id) {
+games.forEach(game => {
 
-    if (!confirm("Remove this game?")) return;
+    const card = document.createElement("div");
+    card.className = "game-card";
 
-    games = games.filter(game => game.id !== id);
+    const title = document.createElement("h3");
+    title.textContent = game.name;
 
-    saveGames();
-    displayGames();
-}
+    const description = document.createElement("p");
+    description.textContent = game.description;
 
-function displayGames() {
+    const download = document.createElement("a");
+    download.className = "download";
+    download.textContent = "DOWNLOAD GAME";
+    download.href = game.link;
+    download.target = "_blank";
+    download.rel = "noopener noreferrer";
 
-    const list = document.getElementById("gamesList");
+    card.append(title, description, download);
+    gameList.appendChild(card);
 
-    list.innerHTML = "";
-
-    if (games.length === 0) {
-        list.innerHTML =
-        '<div class="empty">No games available yet.<br>Add your first game!</div>';
-        return;
-    }
-
-    games.forEach(game => {
-
-        const card = document.createElement("div");
-        card.className = "game-card";
-
-        const title = document.createElement("h3");
-        title.textContent = game.name;
-
-        const description = document.createElement("p");
-        description.textContent = game.description;
-
-        const download = document.createElement("a");
-        download.className = "download";
-        download.textContent = "DOWNLOAD GAME";
-        download.href = game.link;
-        download.target = "_blank";
-        download.rel = "noopener noreferrer";
-
-        const remove = document.createElement("button");
-        remove.className = "delete";
-        remove.textContent = "REMOVE GAME";
-        remove.onclick = () => deleteGame(game.id);
-
-        const comments = document.createElement("div");
-        comments.className = "comments";
-
-        const heading = document.createElement("h4");
-        heading.textContent = "COMMENTS";
-
-        const placeholder = document.createElement("p");
-        placeholder.className = "comment-placeholder";
-        placeholder.textContent =
-            "Comments will be available here soon!";
-
-        comments.append(heading, placeholder);
-
-        card.append(
-            title,
-            description,
-            download,
-            remove,
-            comments
-        );
-
-        list.appendChild(card);
-    });
-}
-
-displayGames();
+});
 
 </script>
 
