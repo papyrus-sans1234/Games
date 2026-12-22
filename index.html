@@ -105,6 +105,7 @@ header p {
     padding: 40px;
     border: 1px dashed #49305e;
     border-radius: 12px;
+    grid-column: 1 / -1;
 }
 
 footer {
@@ -153,7 +154,7 @@ const games = [
 
     {
         name: "BACKROOMS",
-        description: "more levels coming soon",
+        description: "More levels coming soon",
         link: "https://www.mediafire.com/file/orjgwvku007wkum/BACKROOMS.apk/file"
     }
 
@@ -166,8 +167,10 @@ const games = [
 const gameList = document.getElementById("gamesList");
 
 if (games.length === 0) {
-    gameList.innerHTML =
-        '<div class="no-games">No games available yet.</div>';
+    const message = document.createElement("div");
+    message.className = "no-games";
+    message.textContent = "No games available yet.";
+    gameList.appendChild(message);
 }
 
 games.forEach(game => {
